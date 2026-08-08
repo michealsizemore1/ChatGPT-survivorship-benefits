@@ -346,7 +346,25 @@
   }
   #menuBackdrop{display:none;}
   @media (max-width:820px){
-    nav#sidebar{position:fixed;top:var(--header-h);bottom:0;left:0;height:auto;z-index:40;box-shadow:2px 0 10px rgba(0,0,0,.2);overflow-y:auto;}
+    body.menu-open-mobile{overflow:hidden;}
+    nav#sidebar{
+      position:fixed;
+      top:var(--header-h);
+      bottom:auto;
+      left:0;
+      height:calc(100vh - var(--header-h));
+      height:calc(100dvh - var(--header-h));
+      max-height:calc(100vh - var(--header-h));
+      max-height:calc(100dvh - var(--header-h));
+      min-height:0;
+      max-width:88vw;
+      z-index:40;
+      box-shadow:2px 0 10px rgba(0,0,0,.2);
+      overflow-x:hidden;
+      overflow-y:scroll;
+      overscroll-behavior-y:contain;
+      -webkit-overflow-scrolling:touch;
+    }
     nav#sidebar.collapsed{margin-left:-270px;}
     main{padding:20px 16px 60px;}
     #menuBackdrop{
@@ -954,6 +972,7 @@ function updateMenuState(){
   sidebar.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
   sidebar.inert = !isOpen;
   menuBackdrop.classList.toggle('visible', isOpen && window.innerWidth <= 820);
+  document.body.classList.toggle('menu-open-mobile', isOpen && window.innerWidth <= 820);
 }
 
 // The header wraps to 2-3 lines on narrow screens (title + auto-hide toggle
