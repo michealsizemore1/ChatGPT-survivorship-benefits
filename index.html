@@ -295,6 +295,22 @@
     background:#fff9ec;
     border:1px solid var(--gold);
   }
+  .nav-group{color:#91a2b8;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:18px 20px 6px;}
+  .nav-group:first-child{padding-top:6px;}
+  .welcome-card{background:linear-gradient(135deg,#fffaf0 0%,#fff 68%);border:1px solid var(--gold-light);padding:24px;}
+  .welcome-card h3{margin:0 0 8px;font-size:24px;line-height:1.25;}
+  .welcome-card p{font-size:16px;max-width:680px;}
+  .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;}
+  .choice-card{display:block;border:1px solid var(--border);border-radius:10px;padding:18px;color:var(--text);text-decoration:none;background:#fff;}
+  .choice-card:hover{border-color:var(--gold);box-shadow:0 3px 12px rgba(10,35,66,.08);}
+  .choice-card strong{display:block;color:var(--navy);font-size:17px;margin-bottom:5px;}
+  .choice-card span{display:block;color:var(--muted);font-size:14px;}
+  .choice-card.primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .choice-card.primary strong,.choice-card.primary span{color:#fff;}
+  .calm-note{font-size:14px;color:var(--muted);margin-top:18px;}
+  .timeline-details{margin-top:18px;border-top:1px solid var(--border);padding-top:14px;}
+  .timeline-details summary{cursor:pointer;color:var(--navy);font-weight:700;padding:8px 0;}
+  .timeline-details[open] summary{margin-bottom:8px;}
   .current-card{
     background:#eef7f0;
     border:1px solid #3f8f5f;
@@ -354,6 +370,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important;}
   }
+  @media (max-width:620px){.choice-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -374,23 +391,26 @@
 
 <div class="layout">
   <nav id="sidebar" aria-label="Resource sections">
-    <a href="#overview" class="nav-link active" data-target="overview"><span class="ico">&#127968;</span> Overview</a>
-    <a href="#firstdays" class="nav-link" data-target="firstdays"><span class="ico">&#128680;</span> First Days Checklist</a>
+    <div class="nav-group">For my survivor</div>
+    <a href="#overview" class="nav-link active" data-target="overview"><span class="ico">&#127968;</span> Start Here</a>
+    <a href="#firstdays" class="nav-link" data-target="firstdays"><span class="ico">&#128680;</span> What To Do Next</a>
+    <a href="#contacts" class="nav-link" data-target="contacts"><span class="ico">&#128222;</span> Key Contacts</a>
+    <a href="#documents" class="nav-link" data-target="documents"><span class="ico">&#128193;</span> Important Documents</a>
+    <a href="#passwords" class="nav-link" data-target="passwords"><span class="ico">&#128274;</span> Accounts &amp; Passwords</a>
+    <div class="nav-group">Prepare now</div>
     <a href="#advdirective" class="nav-link" data-target="advdirective"><span class="ico">&#9877;&#65039;</span> Advance Directive &amp; POA</a>
     <a href="#wishes" class="nav-link" data-target="wishes"><span class="ico">&#128220;</span> My Wishes</a>
+    <a href="#beneficiaries" class="nav-link" data-target="beneficiaries"><span class="ico">&#128203;</span> Beneficiary Designations</a>
+    <a href="#dates" class="nav-link" data-target="dates"><span class="ico">&#128197;</span> Important Dates</a>
+    <a href="#backup" class="nav-link" data-target="backup"><span class="ico">&#128190;</span> Backup &amp; Restore</a>
+    <div class="nav-group">Benefit reference</div>
     <a href="#sbp" class="nav-link" data-target="sbp"><span class="ico">&#127890;</span> Military SBP</a>
     <a href="#dic" class="nav-link" data-target="dic"><span class="ico">&#128196;</span> DIC Benefits</a>
     <a href="#vabenefits" class="nav-link" data-target="vabenefits"><span class="ico">&#127973;</span> VA Benefits</a>
     <a href="#fers" class="nav-link" data-target="fers"><span class="ico">&#127970;</span> Federal (FERS) Retirement</a>
     <a href="#insurance" class="nav-link" data-target="insurance"><span class="ico">&#128176;</span> Life Insurance &amp; TSP</a>
-    <a href="#beneficiaries" class="nav-link" data-target="beneficiaries"><span class="ico">&#128203;</span> Beneficiary Designations</a>
     <a href="#incomeloss" class="nav-link" data-target="incomeloss"><span class="ico">&#128200;</span> Income After Loss</a>
-    <a href="#passwords" class="nav-link" data-target="passwords"><span class="ico">&#128274;</span> Websites &amp; Passwords</a>
-    <a href="#documents" class="nav-link" data-target="documents"><span class="ico">&#128193;</span> Important Documents</a>
-    <a href="#contacts" class="nav-link" data-target="contacts"><span class="ico">&#128222;</span> Key Contacts</a>
-    <a href="#dates" class="nav-link" data-target="dates"><span class="ico">&#128197;</span> Important Dates</a>
     <a href="#statebenefits" class="nav-link" data-target="statebenefits"><span class="ico">&#128506;&#65039;</span> Idaho Survivor Benefits</a>
-    <a href="#backup" class="nav-link" data-target="backup"><span class="ico">&#128190;</span> Backup &amp; Restore</a>
   </nav>
   <div id="menuBackdrop" aria-hidden="true"></div>
 
@@ -398,34 +418,40 @@
 
     <!-- OVERVIEW -->
     <section id="overview" class="page active">
-      <h2>Overview</h2>
-      <div class="quick-notes"><label class="qn-label">Notes</label><textarea class="notes-box qn-box" id="qn-overview" placeholder="Quick notes for this section..."></textarea></div>
+      <h2>Start Here</h2>
+      <div class="card welcome-card">
+        <h3>If you are here because I died, you only need to take the next step.</h3>
+        <p>I'm sorry you have to handle this. You do not need to understand every benefit or finish everything today. Ask someone you trust to sit with you, then choose what you need below.</p>
+        <div class="choice-grid">
+          <a href="#firstdays" class="choice-card primary nav-link" data-target="firstdays"><strong>I need to know what to do now</strong><span>Open the five immediate actions, followed by a quieter timeline for later.</span></a>
+          <a href="#contacts" class="choice-card nav-link" data-target="contacts"><strong>I need a person to call</strong><span>Open the names, phone numbers, and organizations that can help.</span></a>
+          <a href="#documents" class="choice-card nav-link" data-target="documents"><strong>I need to find a document</strong><span>See what is needed and where each item is stored.</span></a>
+          <a href="#incomeloss" class="choice-card nav-link" data-target="incomeloss"><strong>I need the financial picture</strong><span>See expected income sources after the loss.</span></a>
+        </div>
+        <p class="calm-note">All detailed explanations remain under <strong>Benefit reference</strong> in the menu. They can wait until you need them.</p>
+      </div>
       <div class="card">
-        <p>This is a private, single-file reference site for organizing military and federal survivor benefits, VA benefits, accounts, and contacts in one place. Everything you type into the editable fields (Websites &amp; Passwords, Contacts, Documents, Dates, Notes) is saved automatically to <strong>this browser's local storage on this device only</strong> — nothing is uploaded or sent anywhere.</p>
-        <div class="callout">
-          Set up for your situation: 100% P&amp;T disability rating, military retiree with SBP, and a federal (VA) civilian employee with a future FERS survivor annuity for your spouse at age 62. The <strong>DIC</strong>, <strong>Military SBP</strong>, and <strong>Federal (FERS) Retirement</strong> sections are the three benefit tracks that apply to you specifically.
-        </div>
-        <div class="warning">
-          <strong>Security note on the Passwords section:</strong> browser local storage is <em>not encrypted</em>. Anyone with access to this device and this file could open it and read what's stored. Keep this file on a device only you use, consider disk/file encryption (BitLocker/FileVault), and avoid using this for your most sensitive accounts (primary email, banking) unless you understand that risk. A dedicated password manager (Bitwarden, 1Password) is the safer long-term option — this page is meant as a personal organizer, not a vault.
-        </div>
-        <p>Because everything is stored only in this browser, back up your data regularly from the <strong>Backup &amp; Restore</strong> section — clearing your browser cache or switching devices/browsers would otherwise wipe everything you've entered.</p>
-        <p>Use the menu (☰) to jump between sections. Reference sections (First Days Checklist, SBP, DIC, VA Benefits, Federal Retirement, Life Insurance &amp; TSP) include current program facts with links to official sources — always confirm details on VA.gov, OPM.gov, DFAS.mil, or with a Veterans Service Officer (VSO), since benefit rules and rates change.</p>
+        <h3 style="margin-top:0;">For preparation before a loss</h3>
+        <p>Use the <strong>Prepare now</strong> group in the menu for wishes, advance directives, beneficiaries, important dates, and backups. Information entered here stays in this browser on this device.</p>
+        <div class="warning"><strong>Privacy:</strong> saved information is not encrypted. A dedicated password manager is safer for banking, primary email, and other sensitive passwords.</div>
       </div>
     </section>
 
     <!-- FIRST DAYS CHECKLIST -->
     <section id="firstdays" class="page">
-      <h2>First Days Checklist</h2>
+      <h2>What To Do Next</h2>
       <div class="quick-notes"><label class="qn-label">Notes</label><textarea class="notes-box qn-box" id="qn-firstdays" placeholder="Quick notes for this section..."></textarea></div>
       <div class="card sequence-card">
-        <h3 style="margin-top:0;">If Something Happens To Me: Step-by-Step, In Order</h3>
-        <p>If you're reading this, it means I'm gone and you're having to deal with all of this. I'm sorry. You don't have to do everything today — take it one step at a time, and lean on family, friends, and the contacts below. This is the order I'd suggest doing things in. Every step below points to a section of this site with the phone numbers, account details, and forms you'll need.</p>
+        <h3 style="margin-top:0;">Start with these five things</h3>
+        <p>Do only what the situation requires today. A funeral home, family member, or trusted friend can help make calls and keep notes. Check off each step as it is handled.</p>
         <div class="checklist numbered" id="fd-sequence"></div>
         <div class="toolbar"><button class="small add no-print" onclick="fdSeq.addItem()">+ Add Step</button></div>
       </div>
 
       <div class="card">
-        <p>The lists below break the same period into more detail, organized by timeframe instead of strict order — use them as a backup checklist. Check items off as they're done; everything saves automatically. This isn't legal advice; a VSO, CAO, or funeral home can help prioritize based on your specific situation.</p>
+        <p><strong>Nothing below must be read all at once.</strong> Open the longer timeline only when you are ready. A Veterans Service Officer, funeral home, or benefits contact can help decide what applies.</p>
+        <details class="timeline-details">
+        <summary>Show the detailed timeline for the coming weeks and months</summary>
 
         <h3>First 24–72 hours</h3>
         <div class="checklist" id="fd-checklist-1"></div>
@@ -442,6 +468,7 @@
         <div class="warning">
           Don't rush to cancel accounts, subscriptions, or insurance policies before you understand what's tied to them (e.g., FEGLI/SGLI claims reference the policy, some benefits require proof of prior coverage). Get certified copies of the death certificate first — most agencies need their own copy.
         </div>
+        </details>
       </div>
     </section>
 
@@ -1230,23 +1257,13 @@ const fd3DefaultItems = [
   'Update your own emergency contacts, POA, and estate plan',
 ];
 const fdSeqDefaultItems = [
-  'Take a breath first. Call a family member or close friend to be with you before you start making calls — this list will still be here in an hour.',
-  'If this is unexpected and at home, call 911. Otherwise, get the official pronouncement of death from the hospital, hospice, or medical examiner — you\'ll need this before a funeral home can proceed.',
-  'Call a funeral home. Tell them I\'m a veteran — burial in a VA national cemetery, a headstone, and a burial flag are free. Ask them for at least 15 certified copies of the death certificate; you\'ll need far more than you\'d expect.',
-  'Open this website and go to the Key Contacts, Important Documents, and Websites & Passwords sections — everything below points back to those three.',
-  'Call DFAS at 1-800-321-1080 to report the death and start my Survivor Benefit Plan (SBP) annuity. See the Military SBP section for details.',
-  'Call Social Security at 1-800-772-1213 to report the death. Ask about the $255 one-time payment and your monthly survivor benefit. See the VA Benefits section.',
-  'File the VGLI life insurance claim ($400,000 policy). Contact info and claim steps are in the Life Insurance & TSP section; the policy number should be in Important Documents.',
-  'Contact my employer\'s (VA) HR/benefits office to report the death — this starts my FEGLI life insurance claim and, eventually, your FERS survivor annuity. See the Federal (FERS) Retirement section.',
-  'Call the TSP ThriftLine (1-877-968-3778) to confirm the beneficiary payout process on my TSP account.',
-  'In the following weeks, contact a Veterans Service Officer (VSO) — free help — to file VA DIC (Dependency and Indemnity Compensation) and, since I\'m 100% P&T, confirm whether the DIC "10-year rule" applies. See the DIC Benefits section.',
-  'Report the death in DEERS so your TRICARE coverage continues without a gap (you\'re already eligible as my surviving spouse — no application needed). See the VA Benefits section.',
-  'Don\'t cancel anything yet — accounts, subscriptions, insurance — until you\'ve looked through Websites & Passwords so you know what\'s tied to what.',
-  'When you\'re ready, not before: talk to an estate attorney or use the free VA Beneficiary Financial Counseling and will-prep services, and update your own will, power of attorney, and account beneficiaries.',
-  'Check the Idaho Survivor Benefits section for the property tax reduction (it should auto-renew under my P&T rating, but confirm with the county assessor).',
-  'Export a backup of this website (Backup & Restore section) and keep the file somewhere safe — it has passwords in it, so treat it like a house key, not an email attachment.',
+  'Pause and call one trusted person to be with you. You do not have to make these calls alone.',
+  'If the death was unexpected at home, call 911. Otherwise, the hospital, hospice, or medical examiner will provide the official pronouncement.',
+  'Call a funeral home. Tell them I am a veteran and ask them to help obtain 10–15 certified death certificates.',
+  'Find the Important Documents section. Start with my photo ID, DD214, marriage certificate, will, and insurance information.',
+  'When you have the death certificates, open Key Contacts and begin with DFAS, Social Security, my employer, and the life insurance contact. Ask a trusted person to record dates and names.',
 ];
-const fdSeq = renderSimpleChecklist('fd-sequence', 'fd_sequence', fdSeqDefaultItems);
+const fdSeq = renderSimpleChecklist('fd-sequence', 'fd_start_here_v2', fdSeqDefaultItems);
 
 const fd1 = renderSimpleChecklist('fd-checklist-1', 'fd_checklist_1', fd1DefaultItems);
 const fd2 = renderSimpleChecklist('fd-checklist-2', 'fd_checklist_2', fd2DefaultItems);
